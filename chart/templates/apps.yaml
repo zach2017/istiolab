@@ -9,11 +9,28 @@ spec:
   selector:
     matchLabels: {app: {{ $role }}}
   strategy:
+    {{- if $.Values.splitWorkers }}
+    rollingUpdate: {maxSurge: 0, maxUnavailable: 1}
+    {{- else }}
     rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+    {{- end }}
   template:
     metadata:
-      labels: {app: {{ $role }}, version: v1}
+      labels: {app: {{ $role }}, version: {{ $.Values.version }}}
     spec:
+      {{- if $.Values.splitWorkers }}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: lab.example/wing, operator: In, values: [east, west]}
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels: {app: {{ $role }}}
+              topologyKey: kubernetes.io/hostname
+      {{- end }}
       automountServiceAccountToken: false
       securityContext:
         fsGroup: 10001
@@ -28,7 +45,7 @@ spec:
           image: {{ $.Values.image | quote }}
           imagePullPolicy: IfNotPresent
           env:
-            - {name: ROLE, value: {{ $role | quote }}}
+            - {name: ROLE, value: {{ $role | trimSuffix "-green" | quote }}}
           ports:
             - {name: http, containerPort: 8080}
           resources:

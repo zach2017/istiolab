@@ -6,9 +6,11 @@ nav{display:flex;gap:1em}a{color:#064fc2}article{background:white;border-top:6px
 h1{text-transform:capitalize;font-size:2.4em;margin:0}li{border-bottom:1px solid #dde6fa;padding:.6em}
 button{font:inherit;background:#064fc2;color:white;border:none;padding:.6em 1em;cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+article[data-edition=green]{border-color:#168348}
+article[data-edition=green] h1:after{content:" · Fresh picks";color:#168348;font-size:.52em}
 </style>
 <nav><a href="/market/">Market</a><a href="/school/">School</a><a href="/garden/">Garden</a></nav>
-<article><small>ISTIO / LIVE INVENTORY</small><h1>@site</h1>
+<article data-edition="@edition"><strong style="float:right;color:@edition">@edition</strong><small>ISTIO / LIVE INVENTORY</small><h1>@site</h1>
 <ul id="items"></ul><button onclick="refresh()">Request again ↻</button>
 <pre aria-live="polite" id="details"></pre></article>
 <script>

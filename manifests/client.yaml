@@ -11,7 +11,7 @@ spec:
     spec:
       containers:
         - name: client
-          image: mesh-demo:1
+          image: mesh-demo:blue-v1
           imagePullPolicy: IfNotPresent
           command: ["sleep","infinity"]
           resources:

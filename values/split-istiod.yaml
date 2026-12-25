@@ -1,0 +1,8 @@
+rollingMaxSurge: 0
+rollingMaxUnavailable: 1
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels: {app: istiod}
+        topologyKey: kubernetes.io/hostname

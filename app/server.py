@@ -6,7 +6,8 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 role = os.getenv("ROLE", "api")
-pod = socket.gethostname()
+pod = os.getenv("POD_NAME", socket.gethostname())
+edition = os.getenv("EDITION", "blue")
 upstream = os.getenv("UPSTREAM", "http://api:80/api/items")
 items = {"market": ["Mango", "Rice", "Beans"], "school": ["Books", "Pens", "Paper"],
          "garden": ["Basil", "Mint", "Thyme"]}
@@ -20,17 +21,19 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/ready" and Path("/tmp/unready").exists():
                 status = 503
             data = {"pod": pod, "ready": status == 200}
+        elif role == "market" and edition == "green" and Path(os.getenv("FAULT_FILE","/tmp/bad-sale")).exists():
+            status, data = 503, {"error": "Practice sale failure", "sitePod": pod}
         elif role == "api" and path == "/api/items":
             data = {"apiPod": pod, "items": items}
         elif role in items and path == "/" + role + "/":
             mime = "text/html; charset=utf-8"
-            data = Path(__file__).with_name("index.html").read_text().replace("@site", role)
+            data = Path(__file__).with_name("index.html").read_text().replace("@site", role).replace("@edition", edition)
         elif role in items and path == "/" + role + "/data":
             try:
                 request = Request(upstream, headers={k:self.headers[k] for k in headers if k in self.headers})
                 with urlopen(request, timeout=3) as response:
                     result = json.load(response)
-                data = {"sitePod":pod, "apiPod":result["apiPod"], "items":result["items"][role]}
+                data = {"edition":edition, "sitePod":pod, "apiPod":result["apiPod"], "items":result["items"][role]}
             except (OSError, ValueError, KeyError) as exc:
                 print("upstream", exc)
                 status, data = 502, {"error":"API unreachable", "sitePod":pod}

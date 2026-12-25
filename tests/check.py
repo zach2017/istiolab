@@ -26,11 +26,11 @@ apps=render("stores","chart","demo")
 assert len(apps)==12
 assert {d["metadata"]["name"] for d in apps if d["kind"]=="Service"}=={"market","garden","school","api"}
 children=[]
-def launch(role,upstream=""):
+def launch(role,upstream="",edition="blue",fault="/tmp/bad-sale"):
     with socket.socket() as s:
         s.bind(("127.0.0.1",0))
         port=str(s.getsockname()[1])
-    p=sp.Popen([sys.executable,"app/server.py"],env=dict(os.environ,PORT=port,ROLE=role,UPSTREAM=upstream),
+    p=sp.Popen([sys.executable,"app/server.py"],env=dict(os.environ,PORT=port,ROLE=role,POD_NAME=role+"-local",UPSTREAM=upstream,EDITION=edition,FAULT_FILE=fault),
                stdout=sp.DEVNULL,stderr=sp.DEVNULL)
     children.append(p)
     root="http://127.0.0.1:"+port
@@ -46,7 +46,35 @@ try:
         assert role in url.urlopen(site).read().decode()
         assert json.load(url.urlopen(site+"data"))["items"]==json.load(url.urlopen(api))["items"][role]
         print("GET OK",role)
+    with tempfile.TemporaryDirectory() as folder:
+        fault=Path(folder)/"bad-sale"
+        green=launch("market",api,"green",str(fault))
+        def visit():
+            return sp.run([sys.executable,"tests/visit.py",green,"green","0"]).returncode
+        assert visit()==0
+        fault.touch()
+        assert url.urlopen(green+"/ready").status==200
+        assert visit()!=0
+        fault.unlink()
+        assert visit()==0
 finally:
     for p in children:
         p.terminate()
         p.wait()
+split=render("stores","chart","demo","--set","splitWorkers=true")
+green=render("preview","chart","demo","-f","values/green.yaml")
+for obj in split:
+    if obj["kind"]=="Deployment":
+        a=obj["spec"]["template"]["spec"]["affinity"]
+        assert all(key in a for key in ["nodeAffinity","podAntiAffinity"])
+dep=next(x for x in green if x["kind"]=="Deployment")
+container=dep["spec"]["template"]["spec"]["containers"][0]
+assert dep["metadata"]["name"]=="market-green"
+assert container["image"]=="mesh-demo:green-v2" and container["env"][0]["value"]=="market"
+for comp,name,ns in [("gateway","istio-ingressgateway","istio-ingress"),("istiod","istiod","istio-system")]:
+    docs=render(name,"vendor/"+comp+"-1.32.2.tgz",ns,"-f","values/"+comp+".yaml","-f","values/split-"+comp+".yaml")
+    dep=next(d for d in docs if d["kind"]=="Deployment")
+    assert "podAntiAffinity" in dep["spec"]["template"]["spec"]["affinity"]
+    assert dep["spec"]["strategy"]["rollingUpdate"]["maxUnavailable"]==1
+assert Path("manifests/routes.yaml").read_text().replace("host: market.","host: market-green.")==Path("manifests/green.yaml").read_text()
+print("Split and preview charts passed")

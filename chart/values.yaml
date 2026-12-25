@@ -1,3 +1,5 @@
-image: mesh-demo:1
+image: mesh-demo:blue-v1
 replicas: 2
 roles: [market, school, garden, api]
+version: v1
+splitWorkers: false

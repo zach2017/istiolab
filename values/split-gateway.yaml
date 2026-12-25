@@ -1,0 +1,7 @@
+strategy: {rollingUpdate: {maxSurge: 0, maxUnavailable: 1}}
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels: {istio: ingressgateway}
+        topologyKey: kubernetes.io/hostname
