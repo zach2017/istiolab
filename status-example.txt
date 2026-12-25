@@ -1,0 +1,106 @@
+NAME                      STATUS   ROLES           AGE   VERSION
+istio-lab-control-plane   Ready    control-plane   20m   v1.37.0
+istio-lab-worker          Ready    <none>          20m   v1.37.0
+istio-lab-worker2         Ready    <none>          20m   v1.37.0
+NAMESPACE            NAME                                                  READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+demo                 pod/api-6cbc645766-2pkxg                              2/2     Running   0          16m     10.244.1.4    istio-lab-worker          <none>           <none>
+demo                 pod/api-6cbc645766-5nprr                              2/2     Running   0          16m     10.244.2.7    istio-lab-worker2         <none>           <none>
+demo                 pod/client-86bb97f889-2rwf5                           2/2     Running   0          15m     10.244.1.8    istio-lab-worker          <none>           <none>
+demo                 pod/garden-6899499567-67hs8                           2/2     Running   0          16m     10.244.1.7    istio-lab-worker          <none>           <none>
+demo                 pod/garden-6899499567-ht4w9                           2/2     Running   0          16m     10.244.2.5    istio-lab-worker2         <none>           <none>
+demo                 pod/market-5bcc6b95d6-4rx5p                           2/2     Running   0          16m     10.244.1.5    istio-lab-worker          <none>           <none>
+demo                 pod/market-5bcc6b95d6-lh2h2                           2/2     Running   0          16m     10.244.2.6    istio-lab-worker2         <none>           <none>
+demo                 pod/school-7484c7fc58-d4x6s                           2/2     Running   0          16m     10.244.1.6    istio-lab-worker          <none>           <none>
+demo                 pod/school-7484c7fc58-pllxk                           2/2     Running   0          16m     10.244.2.4    istio-lab-worker2         <none>           <none>
+istio-ingress        pod/istio-ingressgateway-7f7878fbb6-tjqc8             1/1     Running   0          17m     10.244.1.3    istio-lab-worker          <none>           <none>
+istio-ingress        pod/istio-ingressgateway-7f7878fbb6-xdt7f             1/1     Running   0          17m     10.244.2.3    istio-lab-worker2         <none>           <none>
+istio-system         pod/grafana-5cb4fdd57-659n5                           1/1     Running   0          13m     10.244.1.9    istio-lab-worker          <none>           <none>
+istio-system         pod/istiod-7df9d4b978-jscb6                           1/1     Running   0          17m     10.244.2.2    istio-lab-worker2         <none>           <none>
+istio-system         pod/istiod-7df9d4b978-qvrsx                           1/1     Running   0          17m     10.244.1.2    istio-lab-worker          <none>           <none>
+istio-system         pod/jaeger-5dfd7d46f6-m4kb5                           1/1     Running   0          12m     10.244.1.10   istio-lab-worker          <none>           <none>
+istio-system         pod/kiali-6699bbc6db-wnv8m                            1/1     Running   0          7m23s   10.244.2.9    istio-lab-worker2         <none>           <none>
+istio-system         pod/prometheus-6447557fdc-5xqws                       2/2     Running   0          13m     10.244.2.8    istio-lab-worker2         <none>           <none>
+kube-system          pod/coredns-559f6c778d-2zpcf                          1/1     Running   0          20m     10.244.0.3    istio-lab-control-plane   <none>           <none>
+kube-system          pod/coredns-559f6c778d-f5whv                          1/1     Running   0          20m     10.244.0.2    istio-lab-control-plane   <none>           <none>
+kube-system          pod/etcd-istio-lab-control-plane                      1/1     Running   0          20m     172.18.0.4    istio-lab-control-plane   <none>           <none>
+kube-system          pod/kindnet-74jzw                                     1/1     Running   0          20m     172.18.0.3    istio-lab-worker2         <none>           <none>
+kube-system          pod/kindnet-7pjq9                                     1/1     Running   0          20m     172.18.0.2    istio-lab-worker          <none>           <none>
+kube-system          pod/kindnet-pj2tm                                     1/1     Running   0          20m     172.18.0.4    istio-lab-control-plane   <none>           <none>
+kube-system          pod/kube-apiserver-istio-lab-control-plane            1/1     Running   0          20m     172.18.0.4    istio-lab-control-plane   <none>           <none>
+kube-system          pod/kube-controller-manager-istio-lab-control-plane   1/1     Running   0          20m     172.18.0.4    istio-lab-control-plane   <none>           <none>
+kube-system          pod/kube-proxy-5gl78                                  1/1     Running   0          20m     172.18.0.4    istio-lab-control-plane   <none>           <none>
+kube-system          pod/kube-proxy-kfxcx                                  1/1     Running   0          20m     172.18.0.2    istio-lab-worker          <none>           <none>
+kube-system          pod/kube-proxy-mcqgm                                  1/1     Running   0          20m     172.18.0.3    istio-lab-worker2         <none>           <none>
+kube-system          pod/kube-scheduler-istio-lab-control-plane            1/1     Running   0          20m     172.18.0.4    istio-lab-control-plane   <none>           <none>
+local-path-storage   pod/local-path-provisioner-75f7fc7dc5-vvf69           1/1     Running   0          20m     10.244.0.4    istio-lab-control-plane   <none>           <none>
+
+NAMESPACE       NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                                          AGE     SELECTOR
+default         service/kubernetes             ClusterIP   10.96.0.1       <none>        443/TCP                                          20m     <none>
+demo            service/api                    ClusterIP   10.96.159.109   <none>        80/TCP                                           16m     app=api
+demo            service/garden                 ClusterIP   10.96.57.18     <none>        80/TCP                                           16m     app=garden
+demo            service/market                 ClusterIP   10.96.146.166   <none>        80/TCP                                           16m     app=market
+demo            service/school                 ClusterIP   10.96.75.118    <none>        80/TCP                                           16m     app=school
+istio-ingress   service/istio-ingressgateway   ClusterIP   10.96.239.224   <none>        15021/TCP,80/TCP,443/TCP                         17m     app=istio-ingressgateway,istio=ingressgateway
+istio-system    service/grafana                ClusterIP   10.96.33.27     <none>        3000/TCP                                         13m     app.kubernetes.io/instance=grafana,app.kubernetes.io/name=grafana
+istio-system    service/istiod                 ClusterIP   10.96.174.90    <none>        15010/TCP,15012/TCP,443/TCP,15014/TCP            17m     app=istiod,istio=pilot
+istio-system    service/jaeger-collector       ClusterIP   10.96.163.143   <none>        14268/TCP,14250/TCP,9411/TCP,4317/TCP,4318/TCP   12m     app=jaeger
+istio-system    service/kiali                  ClusterIP   10.96.101.194   <none>        20001/TCP,9090/TCP                               7m24s   app.kubernetes.io/instance=kiali,app.kubernetes.io/name=kiali
+istio-system    service/prometheus             ClusterIP   10.96.115.251   <none>        9090/TCP                                         13m     app.kubernetes.io/component=server,app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=prometheus
+istio-system    service/tracing                ClusterIP   10.96.125.207   <none>        80/TCP,16685/TCP                                 12m     app=jaeger
+istio-system    service/zipkin                 ClusterIP   10.96.147.112   <none>        9411/TCP                                         12m     app=jaeger
+kube-system     service/kube-dns               ClusterIP   10.96.0.10      <none>        53/UDP,53/TCP,9153/TCP                           20m     k8s-app=kube-dns
+
+NAMESPACE       NAME                                              MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+demo            poddisruptionbudget.policy/api                    1               N/A               1                     16m
+demo            poddisruptionbudget.policy/garden                 1               N/A               1                     16m
+demo            poddisruptionbudget.policy/market                 1               N/A               1                     16m
+demo            poddisruptionbudget.policy/school                 1               N/A               1                     16m
+istio-ingress   poddisruptionbudget.policy/istio-ingressgateway   1               N/A               1                     17m
+istio-system    poddisruptionbudget.policy/istiod                 1               N/A               1                     17m
+NAMESPACE       NAME                                   AGE
+istio-ingress   gateway.networking.istio.io/entrance   15m
+
+NAMESPACE   NAME                                              GATEWAYS                     HOSTS                            AGE
+demo        virtualservice.networking.istio.io/internal-api   ["mesh"]                     ["api.demo.svc.cluster.local"]   15m
+demo        virtualservice.networking.istio.io/sites          ["istio-ingress/entrance"]   ["*"]                            15m
+
+NAMESPACE   NAME                                      HOST                         AGE
+demo        destinationrule.networking.istio.io/api   api.demo.svc.cluster.local   15m
+
+NAMESPACE      NAME                                   AGE
+istio-system   telemetry.telemetry.istio.io/tracing   6m22s
+NAME           ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+api-x5mf6      IPv4          8080    10.244.1.4,10.244.2.7   16m
+garden-k42kd   IPv4          8080    10.244.2.5,10.244.1.7   16m
+market-9nsm4   IPv4          8080    10.244.1.5,10.244.2.6   16m
+school-6892k   IPv4          8080    10.244.2.4,10.244.1.6   16m
+16m         Normal    Created             pod/market-5bcc6b95d6-4rx5p    Container created
+16m         Normal    Created             pod/garden-6899499567-67hs8    Container created
+16m         Normal    Started             pod/school-7484c7fc58-pllxk    Container started
+16m         Warning   Unhealthy           pod/school-7484c7fc58-pllxk    Readiness probe failed: HTTP probe failed with statuscode: 500
+16m         Warning   Unhealthy           pod/garden-6899499567-ht4w9    Startup probe failed: Get "http://10.244.2.5:15021/healthz/ready": dial tcp 10.244.2.5:15021: connect: connection refused
+16m         Normal    Pulled              pod/api-6cbc645766-5nprr       Container image "mesh-demo:blue-v1" already present on machine and can be accessed by the pod
+16m         Normal    Created             pod/api-6cbc645766-5nprr       Container created
+16m         Normal    Started             pod/api-6cbc645766-5nprr       Container started
+16m         Normal    Started             pod/garden-6899499567-67hs8    Container started
+16m         Warning   Unhealthy           pod/garden-6899499567-67hs8    Readiness probe failed: HTTP probe failed with statuscode: 500
+16m         Warning   Unhealthy           pod/school-7484c7fc58-d4x6s    Readiness probe failed: HTTP probe failed with statuscode: 500
+16m         Normal    Pulled              pod/school-7484c7fc58-d4x6s    Container image "mesh-demo:blue-v1" already present on machine and can be accessed by the pod
+16m         Normal    Created             pod/school-7484c7fc58-d4x6s    Container created
+16m         Normal    Started             pod/school-7484c7fc58-d4x6s    Container started
+16m         Normal    Created             pod/garden-6899499567-ht4w9    Container created
+16m         Warning   Unhealthy           pod/garden-6899499567-ht4w9    Readiness probe failed: HTTP probe failed with statuscode: 500
+16m         Normal    Started             pod/garden-6899499567-ht4w9    Container started
+16m         Normal    Pulled              pod/garden-6899499567-ht4w9    Container image "mesh-demo:blue-v1" already present on machine and can be accessed by the pod
+15m         Normal    Created             pod/client-86bb97f889-2rwf5    Container created
+15m         Normal    SuccessfulCreate    replicaset/client-86bb97f889   Created pod: client-86bb97f889-2rwf5
+15m         Normal    Started             pod/client-86bb97f889-2rwf5    Container started
+15m         Normal    ScalingReplicaSet   deployment/client              Scaled up replica set client-86bb97f889 from 0 to 1
+15m         Normal    Pulled              pod/client-86bb97f889-2rwf5    Container image "docker.io/istio/proxyv2:1.32.2" already present on machine and can be accessed by the pod
+15m         Normal    Started             pod/client-86bb97f889-2rwf5    Container started
+15m         Normal    Created             pod/client-86bb97f889-2rwf5    Container created
+15m         Normal    Pulled              pod/client-86bb97f889-2rwf5    Container image "docker.io/istio/proxyv2:1.32.2" already present on machine and can be accessed by the pod
+15m         Normal    Scheduled           pod/client-86bb97f889-2rwf5    Successfully assigned demo/client-86bb97f889-2rwf5 to istio-lab-worker
+15m         Normal    Started             pod/client-86bb97f889-2rwf5    Container started
+15m         Normal    Created             pod/client-86bb97f889-2rwf5    Container created
+15m         Normal    Pulled              pod/client-86bb97f889-2rwf5    Container image "mesh-demo:blue-v1" already present on machine and can be accessed by the pod
