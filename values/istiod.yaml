@@ -1,0 +1,13 @@
+global:
+  hub: docker.io/istio
+  tag: "1.32.2"
+autoscaleEnabled: false
+replicaCount: 2
+meshConfig:
+  accessLogFile: /dev/stdout
+  enableTracing: true
+  extensionProviders:
+    - name: lab-traces
+      zipkin:
+        service: zipkin.istio-system.svc.cluster.local
+        port: 9411

@@ -1,0 +1,31 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: api, namespace: demo}
+spec:
+  host: api.demo.svc.cluster.local
+  trafficPolicy:
+    loadBalancer: {simple: ROUND_ROBIN}
+    connectionPool:
+      tcp: {maxConnections: 100}
+      http: {http1MaxPendingRequests: 50, maxRequestsPerConnection: 10}
+    outlierDetection:
+      consecutive5xxErrors: 3
+      interval: 5s
+      baseEjectionTime: 20s
+      maxEjectionPercent: 50
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: internal-api, namespace: demo}
+spec:
+  hosts: [api.demo.svc.cluster.local]
+  gateways: [mesh]
+  http:
+    - match: [{method: {exact: GET}}]
+      timeout: 2500ms
+      retries:
+        attempts: 1
+        perTryTimeout: 1s
+        retryOn: connect-failure,reset,503
+      route:
+        - destination: {host: api.demo.svc.cluster.local, port: {number: 80}}

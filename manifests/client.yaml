@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: client, namespace: demo}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: client}
+  template:
+    metadata:
+      labels: {app: client, version: v1}
+    spec:
+      containers:
+        - name: client
+          image: mesh-demo:1
+          imagePullPolicy: IfNotPresent
+          command: ["sleep","infinity"]
+          resources:
+            requests: {cpu: 10m, memory: 20Mi}

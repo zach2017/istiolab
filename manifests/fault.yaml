@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: fault, namespace: demo}
+spec:
+  hosts: [drill.test]
+  gateways: [istio-ingress/entrance]
+  http:
+    - match:
+        - headers:
+            x-lab-fault: {exact: "yes"}
+      fault:
+        abort: {httpStatus: 503, percentage: {value: 100}}
+      route:
+        - destination: {host: api.demo.svc.cluster.local, port: {number: 80}}
+    - route:
+        - destination: {host: api.demo.svc.cluster.local, port: {number: 80}}

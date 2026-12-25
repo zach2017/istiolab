@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@site | Mesh lab</title>
+<style>
+body{font:18px/1.5 system-ui;background:#f2f6ff;color:#102546;margin:auto;max-width:750px;padding:6vw}
+nav{display:flex;gap:1em}a{color:#064fc2}article{background:white;border-top:6px solid #145ce4;padding:6%;margin-top:2em}
+h1{text-transform:capitalize;font-size:2.4em;margin:0}li{border-bottom:1px solid #dde6fa;padding:.6em}
+button{font:inherit;background:#064fc2;color:white;border:none;padding:.6em 1em;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+</style>
+<nav><a href="/market/">Market</a><a href="/school/">School</a><a href="/garden/">Garden</a></nav>
+<article><small>ISTIO / LIVE INVENTORY</small><h1>@site</h1>
+<ul id="items"></ul><button onclick="refresh()">Request again ↻</button>
+<pre aria-live="polite" id="details"></pre></article>
+<script>
+async function refresh(){
+ const list=document.querySelector('#items'), info=document.querySelector('#details')
+ list.replaceChildren()
+ try{
+ const r=await fetch('data'), v=await r.json()
+ if(!r.ok) throw Error(r.status+' '+v.error)
+ for(const item of v.items){const li=document.createElement('li'); li.textContent=item; list.append(li)}
+ info.textContent='Website   '+v.sitePod+'\nAPI       '+v.apiPod
+ }catch(e){info.textContent='Request failed. '+e.message}
+}
+refresh()
+</script></html>

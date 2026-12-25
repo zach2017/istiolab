@@ -1,0 +1,30 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: sites, namespace: demo}
+spec:
+  hosts: ["*"]
+  gateways: [istio-ingress/entrance]
+  http:
+    - name: home
+      match: [{uri: {exact: /}}]
+      redirect: {uri: /market/, redirectCode: 302}
+    - name: market
+      match: [{uri: {prefix: /market/}}]
+      timeout: 5s
+      route:
+        - destination: {host: market.demo.svc.cluster.local, port: {number: 80}}
+    - name: school
+      match: [{uri: {prefix: /school/}}]
+      timeout: 5s
+      route:
+        - destination: {host: school.demo.svc.cluster.local, port: {number: 80}}
+    - name: garden
+      match: [{uri: {prefix: /garden/}}]
+      timeout: 5s
+      route:
+        - destination: {host: garden.demo.svc.cluster.local, port: {number: 80}}
+    - name: api
+      match: [{uri: {prefix: /api/}}]
+      timeout: 5s
+      route:
+        - destination: {host: api.demo.svc.cluster.local, port: {number: 80}}

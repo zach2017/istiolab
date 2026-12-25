@@ -1,0 +1,9 @@
+service:
+  type: ClusterIP
+labels:
+  istio: ingressgateway
+autoscaling:
+  enabled: false
+replicaCount: 2
+podDisruptionBudget:
+  minAvailable: 1

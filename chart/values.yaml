@@ -1,0 +1,3 @@
+image: mesh-demo:1
+replicas: 2
+roles: [market, school, garden, api]
